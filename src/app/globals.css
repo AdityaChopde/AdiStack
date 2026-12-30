@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #111315;
+  --color-surface: #1b1e21;
+  --color-accent: #ff7138;
+  --color-accent-soft: #ffa27c;
+  --color-ink: #f3f4f5;
+  --color-muted: #a3a9b0;
+  --color-line: #2c3136;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Manrope Variable", sans-serif;
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { @apply bg-bg text-ink font-sans antialiased; overflow-x: hidden; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+::selection { background: #ff713855; }
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .btn-primary { @apply btn bg-accent text-bg hover:-translate-y-0.5 hover:bg-accent-soft hover:shadow-[0_10px_40px_-8px_#ff7138aa]; }
+  .btn-ghost { @apply btn border border-line bg-white/5 text-ink hover:-translate-y-0.5 hover:border-accent/70; }
+  .card { @apply relative rounded-3xl border border-line bg-surface p-6 transition duration-300; }
+  .card-hover { @apply hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_20px_60px_-25px_#ff713888]; }
+  .glass { @apply border border-white/10 bg-white/5 backdrop-blur-xl; }
+  .chip-btn { @apply chip cursor-pointer px-4 py-2 transition hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-bg; }
+  .field { @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400; }
+  .gradient-text { @apply bg-gradient-to-r from-accent via-accent-soft to-amber-200 bg-clip-text text-transparent; }
+  .grid-bg {
+    background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 20%, black 30%, transparent 75%);
+  }
+}
+
+.page-enter { animation: enter 0.45s ease both; }
+@keyframes enter { from { opacity: 0; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
